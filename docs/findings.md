@@ -2,6 +2,12 @@
 
 How native-space-kit drives Spaces, and what was verified.
 
+**Build scope:** The results below are for 26A428 unless noted. §5 also covers
+fullscreen guest windows on 26B5112a. On macOS 27.3 (26C62), WindowManager
+rejected the kit's bridged writes. See [27.3 compatibility and alternatives](macos-27.3.md)
+for the regression, direct SkyLight calls, Mission Control experiments and
+reproduction notes.
+
 - **Tested on:** macOS 27 RC (26A428), arm64, SIP enabled, one display,
   ordinary Desktops, unlocked GUI session. §9 adds a virtual second display.
 - **Method:** private SkyLight "WMBridge" operations dispatched from a plain
@@ -335,8 +341,8 @@ Exercised once with a 1280×800 `CGVirtualDisplay` created in the guest, with
 
 ## 11. Untested
 
-- macOS releases other than 27 RC (26A428). Reports about SkyLight/CGS Space
-  APIs on other releases do not carry over, in either direction.
+- macOS builds other than 26A428, 26B5112a (fullscreen guest moves only) and
+  [26C62](macos-27.3.md). Results on one build do not imply support on another.
 - Physical displays, "Displays have separate Spaces" turned off, mirrored
   displays, and display hot-plug during an operation.
 - Fullscreen and tile Spaces: creating, activating, destroying, or reordering

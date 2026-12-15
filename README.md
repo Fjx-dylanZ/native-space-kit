@@ -11,13 +11,19 @@ change in any macOS update.
 
 ## Compatibility
 
-Tested on macOS 27 (build 26A428) on Apple Silicon with SIP enabled, using one
-display with ordinary Desktops. That includes moving a guest window out of a
-single-owner fullscreen Space, which was also verified on macOS 27.2 (26B5112a);
-see [findings §5](docs/findings.md#5-window-moves-verified) for the limits.
-Other versions, multiple displays, and other fullscreen operations are untested.
+**macOS 27.3 (26C62):** `nsk` 0.3.0 could list Spaces and read window
+membership, but WindowManager rejected the kit's writes even though
+`nsk capabilities` reported every entry point available. The
+[27.3 experiments](docs/macos-27.3.md) describe alternatives, not features
+of this release.
 
-| Operation | Command | Status |
+The table below covers macOS 27 RC (26A428) on Apple Silicon with SIP enabled,
+one display and ordinary Desktops. Moving a guest window out of a single-owner
+fullscreen Space was also verified on 26A428 and on macOS 27.2 (26B5112a,
+SIP disabled). See [findings §5](docs/findings.md#5-window-moves-verified)
+for the limits.
+
+| Operation | Command | Status on 26A428 |
 | --- | --- | --- |
 | List Spaces | `list` | Works |
 | Create a Desktop | `create` | Works |
